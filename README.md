@@ -47,6 +47,7 @@ It inventories the sources, proposes a strategy, waits for your OK, then produce
 
 If you'd rather do it by hand:
 
+**Linux/macOS:**
 ```bash
 # 1. Clone and symlink into your agent's skills directory
 git clone https://github.com/browser-use/video-use ~/Developer/video-use
@@ -56,12 +57,32 @@ ln -sfn ~/Developer/video-use ~/.claude/skills/video-use        # Claude Code
 # 2. Install deps
 cd ~/Developer/video-use
 uv sync                         # or: pip install -e .
-brew install ffmpeg             # required
+brew install ffmpeg             # required (or apt-get install ffmpeg on Linux)
 brew install yt-dlp             # optional, for downloading online sources
 
 # 3. Add your ElevenLabs API key
 cp .env.example .env
 $EDITOR .env                    # ELEVENLABS_API_KEY=...
+```
+
+**Windows (PowerShell as Administrator):**
+```powershell
+# 1. Clone the repo
+git clone https://github.com/browser-use/video-use $env:USERPROFILE\Developer\video-use
+cd $env:USERPROFILE\Developer\video-use
+
+# 2. Register the skill with Claude Code
+New-Item -ItemType Directory -Force -Path $env:USERPROFILE\.claude\skills
+New-Item -ItemType SymbolicLink -Path $env:USERPROFILE\.claude\skills\video-use -Target $env:USERPROFILE\Developer\video-use
+
+# 3. Install deps
+uv sync                         # or: pip install -e .
+winget install --id FFmpeg.FFmpeg
+winget install --id yt-dlp.yt-dlp   # optional
+
+# 4. Add your ElevenLabs API key
+Copy-Item .env.example .env
+notepad .env                    # Add ELEVENLABS_API_KEY=...
 ```
 
 ## How it works
