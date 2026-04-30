@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Cross-platform setup check - Bash version (Linux/macOS/WSL)
+# For Windows PowerShell, use setup.ps1 instead
 set -euo pipefail
 G="\033[0;32m"; R="\033[0;31m"; N="\033[0m"
 ok() { echo -e "  ${G}+${N} $1"; }
